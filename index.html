@@ -500,38 +500,20 @@
       margin-top: 0.2rem;
     }
 
+    .current-project p a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .current-project p a:hover {
+      text-decoration: underline;
+    }
+
     @media (max-width: 600px) {
       .current-project-header {
         flex-wrap: wrap;
       }
     }
-
-
-    /* Compact, expandable project sections */
-    #projects > h2 { margin-bottom: 0.35rem; }
-    #projects .project-category { margin-top: 1.3rem; }
-    #projects .project-category:first-of-type { margin-top: 0.35rem; }
-    #projects summary { cursor: pointer; list-style: none; user-select: none; }
-    #projects summary::-webkit-details-marker { display: none; }
-    #projects summary::before {
-      content: "▸";
-      color: var(--accent);
-      font-size: 0.9rem;
-      margin-right: 0.6rem;
-      display: inline-block;
-      transition: transform 0.15s ease;
-    }
-    #projects details[open] > summary::before { transform: rotate(90deg); }
-    #projects .project-category-heading { margin-bottom: 0; }
-    #projects .project-category-heading::after { content: none; }
-    #projects .project-category-heading .heading-rule {
-      flex: 1; height: 1px; background: var(--border);
-    }
-    #projects .current-heading { justify-content: flex-start; margin-bottom: 0; }
-    #projects .current-heading span { margin-left: auto; }
-    #projects details[open] > .projects-grid,
-    #projects details[open] > .current-projects { margin-top: 0.8rem; }
-    #projects summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   </style>
 </head>
 <body>
@@ -539,6 +521,7 @@
   <nav>
     <a href="#" class="active">Home</a>
     <a href="./blog.html">Blog</a>
+    <a href="#research">Research</a>
     <a href="#projects">Projects</a>
     <a href="#resume">Resume</a>
     <a href="#contact">Contact</a>
@@ -595,194 +578,84 @@
 
 
 
-<section id="projects">
-  <h2>Projects</h2>
-  <details class="project-category current-category" open>
-    <summary class="current-heading"><h3>Current</h3><span>work in progress</span></summary>
-    <div class="current-projects">
-<article class="current-project">
-<div class="current-project-header">
-<h4>Demanded Abstract Interpretation Research</h4>
-<time>September 2026–</time>
-</div>
-<p>
-              Working on formal semantics in Lean 4 for graph-based program representations used in static analysis to assist with an upcoming research submission.
-            </p>
-</article>
-<article class="current-project">
-<div class="current-project-header">
-<h4>Robustness of LTL-Guided Reinforcement Learning Under Uncertain Propositions</h4>
-<time>October 2026–</time>
-</div>
-<p>
-              Designing experiments to investigate how multi-task RL agents given instructions in linear temporal logic (LTL) may learn to optimally complete tasks given uncertain observations of environmental variables.
-            </p>
-</article>
-
-    </div>
-  </details>
-  <details class="project-category">
-    <summary class="project-category-heading"><h3>Math</h3><span class="heading-rule"></span></summary>
-    <div class="projects-grid">
-<div class="project-card">
-<h3>PDE Dynamics and Spectral Bias of Neural PDE Solvers</h3>
-<p class="desc">
-              A Fourier-analytic study of how heat and wave equation dynamics shape spectral bias in neural network PDE solvers, with a Sturm–Liouville framework explaining eigenvalue decay and a derivative-loss method for mitigating bias. Co-authored with Jack Hughes and Sofia Trojanovich.
-              <br/>
-              My contribution was proposing the project topic and the Mechanisms of Spectral Bias section.
-              <br/>
-<a href="./doc/APPM_4350_Presentation.pdf" rel="noopener noreferrer" style="color:var(--link)" target="_blank">Slides</a>  |  <a href="./doc/APPM_4350_Report.pdf" rel="noopener noreferrer" style="color:var(--link)" target="_blank">Report</a>
-</p>
-<div class="tags">
-<span class="tag">PDEs</span>
-<span class="tag">Neural Networks</span>
-<span class="tag">Spectral Bias</span>
-<span class="tag">Fourier Analysis</span>
-<span class="tag">Neural Tangent Kernel</span>
-</div>
-</div>
-<div class="project-card">
-<h3>Zeroes of the Riemann Zeta Function and Spectral Statistics of Random Matrices</h3>
-<p class="desc">
-              Complex analysis report co-authored with Andrew Yang and Ari Clark. Explains properties of Riemann zeta function through complex analytic methods and explores Gaussian and Circular Unitary Ensembles from random matrix theory as an approach towards solving the Riemann Hypothesis. 
-              <br/>
-<a href="./doc/APPM_4360_Presentation.pdf" rel="noopener noreferrer" style="color:var(--link)" target="_blank">Slides</a>  |  <a href="./doc/APPM_4360_Report.pdf" rel="noopener noreferrer" style="color:var(--link)" target="_blank">Report</a>
-</p>
-<div class="tags">
-<span class="tag">Complex Analysis</span>
-<span class="tag">Random Matrix Theory</span>
-<span class="tag">Spectral Statistics</span>
-</div>
-</div>
-    </div>
-  </details>
-  <details class="project-category">
-    <summary class="project-category-heading"><h3>Quant</h3><span class="heading-rule"></span></summary>
-    <div class="projects-grid">
-
-
-<div class="project-card">
-  <h3>SPX Options Arbitrage</h3>
-  <p class="desc">
-    A linear programming framework for detecting static arbitrage
-    in S&P 500 options markets and constructing minimum-cost
-    portfolios to liquidate existing positions.
-    <br/>
-    <a href="https://github.com/spektordylan/spx-arbitrage"
-       rel="noopener noreferrer"
-       style="color:var(--link)"
-       target="_blank">GitHub Repo</a>
-  </p>
-  <div class="tags">
-    <span class="tag">Options</span>
-    <span class="tag">Optimization</span>
-    <span class="tag">Linear Programming</span>
-    <span class="tag">Python</span>
-  </div>
-</div>
-
-
-<div class="project-card">
-<h3>Treasury Portfolio Optimization Calculator</h3>
-<p class="desc">
-            A minimum-cost Treasury dedication optimizer matching liability cash flows with mixed-integer linear programming, integer bond lots, and rolling surplus cash.
+    <!-- ─── RESEARCH ─── -->
+    <section id="research">
+      <h2>Research</h2>
+      <div class="current-projects">
+        <article class="current-project">
+          <div class="current-project-header">
+            <h4>Learning Under Uncertain Propositions: Robustness of LTL-Guided Reinforcement Learning</h4>
+            <time>December 2026</time>
+          </div>
+          <p>
+            Diagnoses how noisy proposition observations cause neuro-symbolic LTL-guided RL policies (SemLTL) to get trapped in false terminal states in LetterWorld, and introduces a discrete recurrent state tracker trained with closed-loop DAgger (GRU+DAgger) that recovers frozen-policy performance and cuts safety violations without modifying policy weights. Co-authored with Nathan Song and Sami-ul Ahmed.
             <br/>
-<a href="https://github.com/spektordylan/dedicated-portfolio-calculator" rel="noopener noreferrer" style="color:var(--link)" target="_blank">GitHub Repo</a>
-</p>
-<div class="tags">
-<span class="tag">Optimization</span>
-<span class="tag">Linear Programming</span>
-<span class="tag">Python</span>
-</div>
-</div>
-<div class="project-card">
-<h3>SMT-Based Cross-Currency Arbitrage Detection</h3>
-<p class="desc">
-              A Z3 SMT-based cross-currency arbitrage detector meant as a more expressive alternative to Bellman-Ford. Extended to model fees, nonlinear slippage, and integer lot sizes, revealing capital-dependent arbitrage opportunities missed by traditional graph-based methods.
-              <br/>
-<a href="https://github.com/spektordylan/cyclic-arb-smt" rel="noopener noreferrer" style="color:var(--link)" target="_blank">GitHub Repo</a>
-</p>
-<div class="tags">
-<span class="tag">Algorithmic Trading</span>
-<span class="tag">SMT Solving</span>
-<span class="tag">Z3</span>
-<span class="tag">Python</span>
-<span class="tag">Optimization</span>
-</div>
-</div>
-<div class="project-card">
-<h3>Pairs Trading With GMM-MinHash Regime Signaling</h3>
-<p class="desc">
-            Original pairs trading strategy developed with advanced data science techniques. Apply Gaussian Mixture Models for regime signaling and MinHash for historical return predictions to provide combined trade signals on cointegrated equity pairs in the S&amp;P 500.
+            <a href="./doc/LearningUnderUncertainPropositions.pdf" rel="noopener noreferrer" target="_blank">Preprint</a>
+          </p>
+        </article>
+        <article class="current-project">
+          <div class="current-project-header">
+            <h4>Demanded Abstract Interpretation Research</h4>
+            <time>September 2026–</time>
+          </div>
+          <p>
+            Working on modular demanded abstract interpretation for imperative and higher-order languages.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ─── SELECTED COURSE PROJECTS ─── -->
+    <section id="projects">
+      <h2>Selected Course Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>PDE Dynamics and Spectral Bias of Neural PDE Solvers</h3>
+          <p class="desc">
+            A Fourier-analytic study of how heat and wave equation dynamics shape spectral bias in neural network PDE solvers, with a Sturm–Liouville framework explaining eigenvalue decay and a derivative-loss method for mitigating bias. Co-authored with Jack Hughes and Sofia Trojanovich.
             <br/>
-<a href="https://github.com/spektordylan/pairs-trading-ml" rel="noopener noreferrer" style="color:var(--link)" target="_blank">GitHub Repo</a>  |  <a href="./doc/CSCI_4022_Project.pdf" rel="noopener noreferrer" style="color:var(--link)" target="_blank">Report</a>
-</p>
-<div class="tags">
-<span class="tag">Statistical Arbitrage</span>
-<span class="tag">Data Science</span>
-<span class="tag">Python</span>
-<span class="tag">Random Forest</span>
-<span class="tag">Backtesting</span>
-</div>
-</div>
-    </div>
-  </details>
-  <details class="project-category">
-    <summary class="project-category-heading"><h3>Data Science</h3><span class="heading-rule"></span></summary>
-    <div class="projects-grid">
-<div class="project-card">
-<h3>External Quantum Efficiency Degradation in Perovskite Cells</h3>
-<p class="desc">
-            Experimental physics research collaboration with NLR (formerly NREL) studying the degradation of perovskite solar cells under stress. Performed bootstrapped analysis of degradation rates to demonstrate highly statistically significant effect of electron transport layer application method on degradation.
+            My contribution was proposing the project topic and the Mechanisms of Spectral Bias section.
             <br/>
-<a href="./doc/EQE_Summary_Slide.pdf" rel="noopener noreferrer" style="color:var(--link)" target="_blank">Summary Slide</a>
-</p>
-<div class="tags">
-<span class="tag">Physics</span>
-<span class="tag">Python</span>
-<span class="tag">Statistical Modeling</span>
-<span class="tag">Data Analysis</span>
-</div>
-</div>
-    </div>
-  </details>
-  <details class="project-category">
-    <summary class="project-category-heading"><h3>Software Engineering</h3><span class="heading-rule"></span></summary>
-    <div class="projects-grid">
-<div class="project-card">
-<h3>Virtrade</h3>
-<p class="desc">
-                Paper trading web application with real-time market data integration. 
-                Users can buy/sell simulated positions to build trading intuition and climb the leaderboard. 
-                Built as a group project for CSCI 3308.
-              <br/>
-<a href="https://github.com/HarrisonKaufman/virtrade" rel="noopener noreferrer" style="color:var(--link)" target="_blank">GitHub Repo</a>
-</p>
-<div class="tags">
-<span class="tag">Rest APIs</span>
-<span class="tag">Node.js</span>
-<span class="tag">Express</span>
-<span class="tag">Flask</span>
-<span class="tag">PostgreSQL</span>
-<span class="tag">Docker</span>
-<span class="tag">Git</span>
-</div>
-</div>
-<div class="project-card">
-<h3>Chemical Inventory Management System</h3>
-<p class="desc">
-            Desktop application intended for use by chemical laboratories to track, search, filter, and generate audits of their inventories. Includes UI customization settings, several concurrent windows, descriptive error handling, and file handling. Created from scratch using JavaFX framework and object-oriented Java principles.
+            <a href="./doc/APPM_4350_Presentation.pdf" rel="noopener noreferrer" style="color:var(--link)" target="_blank">Slides</a>  |  <a href="./doc/APPM_4350_Report.pdf" rel="noopener noreferrer" style="color:var(--link)" target="_blank">Report</a>
+          </p>
+          <div class="tags">
+            <span class="tag">PDEs</span>
+            <span class="tag">Neural Networks</span>
+            <span class="tag">Spectral Bias</span>
+            <span class="tag">Fourier Analysis</span>
+            <span class="tag">Neural Tangent Kernel</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <h3>Zeroes of the Riemann Zeta Function and Spectral Statistics of Random Matrices</h3>
+          <p class="desc">
+            Complex analysis report co-authored with Andrew Yang and Ari Clark. Explains properties of Riemann zeta function through complex analytic methods and explores Gaussian and Circular Unitary Ensembles from random matrix theory as an approach towards solving the Riemann Hypothesis. 
             <br/>
-<a href="https://github.com/spektordylan/Simple-Chemical-Inventory-Management-System" rel="noopener noreferrer" style="color:var(--link)" target="_blank">GitHub Repo</a>
-</p>
-<div class="tags">
-<span class="tag">Java</span>
-<span class="tag">Object-Oriented Programming</span>
-</div>
-</div>
-    </div>
-  </details>
-</section>
+            <a href="./doc/APPM_4360_Presentation.pdf" rel="noopener noreferrer" style="color:var(--link)" target="_blank">Slides</a>  |  <a href="./doc/APPM_4360_Report.pdf" rel="noopener noreferrer" style="color:var(--link)" target="_blank">Report</a>
+          </p>
+          <div class="tags">
+            <span class="tag">Complex Analysis</span>
+            <span class="tag">Random Matrix Theory</span>
+            <span class="tag">Spectral Statistics</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <h3>SMT-Based Cross-Currency Arbitrage Detection</h3>
+          <p class="desc">
+            A Z3 SMT-based cross-currency arbitrage detector meant as a more expressive alternative to Bellman-Ford. Extended to model fees, nonlinear slippage, and integer lot sizes, revealing capital-dependent arbitrage opportunities missed by traditional graph-based methods.
+            <br/>
+            <a href="https://github.com/spektordylan/cyclic-arb-smt" rel="noopener noreferrer" style="color:var(--link)" target="_blank">GitHub Repo</a>
+          </p>
+          <div class="tags">
+            <span class="tag">Algorithmic Trading</span>
+            <span class="tag">SMT Solving</span>
+            <span class="tag">Z3</span>
+            <span class="tag">Python</span>
+            <span class="tag">Optimization</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ─── RESUME ─── -->
     <section id="resume">
